@@ -1,0 +1,202 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Pizza Menu | Bella Italia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pizza-hero {
+        background: linear-gradient(rgba(38, 62, 50, .82), rgba(38, 62, 50, .82)),
+                    url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        border-radius: 0 0 25px 25px;
+    }
+
+    .pizza-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+    }
+
+    .pizza-hero p {
+        color: #eee5d5;
+        font-size: 1.1rem;
+    }
+
+    .menu-section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        font-family: 'Playfair Display', serif;
+        color: #263e32;
+        font-size: 2.4rem;
+        font-weight: 700;
+    }
+
+    .section-subtitle {
+        color: #77796e;
+    }
+
+    .meal-card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #eee9df;
+        height: 100%;
+        transition: .3s ease;
+    }
+
+    .meal-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(38, 62, 50, .12);
+    }
+
+    .meal-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .meal-body {
+        padding: 22px;
+    }
+
+    .meal-title {
+        color: #263e32;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    .meal-description {
+        color: #77796e;
+        font-size: .92rem;
+        min-height: 48px;
+    }
+
+    .meal-price {
+        color: #b94b3b;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .order-btn {
+        background: #263e32;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 17px;
+        transition: .2s;
+    }
+
+    .order-btn:hover {
+        background: #b94b3b;
+        color: white;
+    }
+
+    .empty-menu {
+        background: #f5f1e8;
+        padding: 45px 20px;
+        border-radius: 15px;
+        color: #77796e;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero -->
+<section class="pizza-hero">
+    <div class="container">
+        <p class="text-uppercase mb-2">Bella Italia Restaurant</p>
+        <h1>Our Pizza Selection</h1>
+        <p class="mt-3">
+            Freshly baked pizza with authentic Italian flavors.
+        </p>
+    </div>
+</section>
+
+
+<!-- Pizza Menu -->
+<section class="menu-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <p class="text-uppercase" style="color:#b94b3b; letter-spacing:3px;">
+                Taste Of Italy
+            </p>
+
+            <h2 class="section-heading">Discover Our Pizza</h2>
+
+            <p class="section-subtitle">
+                Delicious pizza made with fresh ingredients and premium cheese.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for meal in pizza %}
+            <div class="col-lg-4 col-md-6">
+
+                <div class="meal-card">
+
+                    <img src="{{ meal.image.url }}"
+                         alt="{{ meal.name }}"
+                         class="meal-image">
+
+                    <div class="meal-body">
+
+                        <h3 class="meal-title">{{ meal.name }}</h3>
+
+                        <p class="meal-description mt-2">
+                            {{ meal.description }}
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+
+                            <span class="meal-price">
+                                {{ meal.price }}
+                            </span>
+
+                            <a href="{% url 'meal' meal.id %}" class="order-btn text-decoration-none">
+                                <i class="bi bi-eye me-1"></i>
+                                    View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+                <div class="empty-menu text-center">
+                    <i class="bi bi-pie-chart fs-1"></i>
+                    <h4 class="mt-3">No Pizza Available</h4>
+                    <p class="mb-0">
+                        Our pizza menu will be available soon.
+                    </p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

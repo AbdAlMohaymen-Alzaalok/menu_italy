@@ -1,0 +1,347 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Bella Italia | Authentic Italian Taste{% endblock %}
+
+{% block extra_css %}
+<style>
+    .intro-hero {
+        background: var(--green);
+        color: white;
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .intro-label {
+        color: #e4bd7a;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 4px;
+    }
+
+    .intro-title {
+        font-size: clamp(43px, 6vw, 70px);
+        font-weight: 800;
+        line-height: 1.15;
+        margin: 25px 0;
+    }
+
+    .intro-title span {
+        color: #e4bd7a;
+    }
+
+    .intro-description {
+        color: #d0d8cf;
+        font-size: 15px;
+        line-height: 2;
+        max-width: 470px;
+    }
+
+    .intro-image-wrapper {
+        position: relative;
+        padding: 20px;
+    }
+
+    .intro-image {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 180px 180px 15px 15px;
+        border: 7px solid rgba(255,255,255,.12);
+    }
+
+    .image-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background: var(--cream);
+        color: var(--green);
+        padding: 18px 25px;
+        border-radius: 12px;
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    /* About */
+    .intro-about {
+        padding: 90px 0;
+    }
+
+    .about-image {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .about-description {
+        color: var(--muted);
+        line-height: 2;
+        font-size: 14px;
+    }
+
+    /* Features */
+    .intro-features {
+        background: #eee9dc;
+        padding: 75px 0;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 35px 20px;
+        text-align: center;
+        border-radius: 12px;
+        height: 100%;
+        transition: .3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .feature-icon {
+        font-size: 35px;
+        color: var(--red);
+        margin-bottom: 18px;
+    }
+
+    .feature-card h5 {
+        color: var(--green);
+        font-size: 19px;
+    }
+
+    .feature-card p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* Call To Action */
+    .intro-cta {
+        background: var(--green);
+        padding: 75px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .intro-cta h2 {
+        font-size: clamp(30px, 5vw, 45px);
+    }
+
+    .intro-cta p {
+        color: #d0d8cf;
+        font-size: 14px;
+        margin: 18px 0 28px;
+    }
+
+    @media(max-width: 768px) {
+        .intro-hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .intro-description {
+            margin: auto;
+        }
+
+        .intro-image {
+            height: 330px;
+        }
+
+        .intro-about {
+            padding: 60px 0;
+        }
+
+        .about-image {
+            height: 300px;
+            margin-bottom: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero -->
+<section class="intro-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="intro-label">
+                    <i class="bi bi-stars me-2"></i>
+                    WELCOME TO BELLA ITALIA
+                </div>
+
+                <h1 class="intro-title">
+                    Experience The
+                    <span>Taste</span>
+                    Of Italy.
+                </h1>
+
+                <p class="intro-description">
+                    Discover the authentic taste of Italian cuisine.
+                    From freshly baked pizzas to delicious pasta,
+                    every dish is prepared with passion and the
+                    finest ingredients.
+                </p>
+
+                <a href="#" class="btn btn-primary-custom mt-3">
+                    Explore Our Menu
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="intro-image-wrapper">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1000"
+                        alt="Italian Pizza"
+                        class="intro-image"
+                    >
+
+                    <div class="image-caption">
+                        Made With Love, Served With Passion.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- About -->
+<section class="intro-about">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1000"
+                    alt="Italian Pasta"
+                    class="about-image"
+                >
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="section-subtitle">
+                    OUR STORY
+                </div>
+
+                <h2 class="section-title mt-3">
+                    A Passion For Italian Cuisine
+                </h2>
+
+                <p class="about-description mt-4">
+                    At Bella Italia, we believe that food is more
+                    than just a meal. It is an experience.
+
+                    <br><br>
+
+                    Our passion for Italian cuisine inspires us
+                    to prepare delicious pizzas and pasta using
+                    fresh ingredients and carefully selected flavors.
+                </p>
+
+                <a href="#" class="btn btn-outline-custom mt-3">
+                    Discover Our Food
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Features -->
+<section class="intro-features">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="section-subtitle">WHY CHOOSE US</div>
+            <h2 class="section-title mt-2">
+                The Bella Italia Experience
+            </h2>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-leaf feature-icon"></i>
+                    <h5>Fresh Ingredients</h5>
+                    <p>
+                        We choose quality ingredients
+                        to bring the best flavors to your table.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-fire feature-icon"></i>
+                    <h5>Authentic Flavors</h5>
+                    <p>
+                        Enjoy delicious Italian recipes
+                        prepared with care and passion.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-heart feature-icon"></i>
+                    <h5>Made With Love</h5>
+                    <p>
+                        Every dish is prepared to make
+                        your dining experience special.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="intro-cta">
+    <div class="container">
+
+        <h2>Ready For A Taste Of Italy?</h2>
+
+        <p>
+            Explore our delicious selection of pizza and pasta
+            and find your next favorite meal.
+        </p>
+
+        <a href="#" class="btn btn-primary-custom"
+           style="background:#e4bd7a; border-color:#e4bd7a; color:#263e32;">
+            Explore Our Menu
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

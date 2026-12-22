@@ -1,0 +1,419 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ meal.name }} | Bella Italia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .meal-details-section {
+        padding: 65px 0;
+        background: #faf6ed;
+        min-height: 75vh;
+    }
+
+    .breadcrumb-text {
+        color: #77796e;
+        font-size: .95rem;
+        margin-bottom: 30px;
+    }
+
+    .breadcrumb-text a {
+        color: #b94b3b;
+        text-decoration: none;
+    }
+
+    .meal-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(38, 62, 50, .12);
+    }
+
+    .meal-main-image {
+        width: 100%;
+        height: 480px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .meal-info {
+        padding: 15px 10px;
+    }
+
+    .meal-category {
+        display: inline-block;
+        background: #e9eee6;
+        color: #405c45;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: .85rem;
+        margin-bottom: 18px;
+    }
+
+    .meal-name {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        color: #263e32;
+        margin-bottom: 18px;
+    }
+
+    .meal-description {
+        color: #77796e;
+        font-size: 1.05rem;
+        line-height: 1.9;
+        margin-bottom: 25px;
+    }
+
+    .price-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff;
+        border: 1px solid #eee9df;
+        padding: 18px 22px;
+        border-radius: 13px;
+        margin-bottom: 25px;
+    }
+
+    .price-label {
+        color: #77796e;
+        font-size: .95rem;
+    }
+
+    .meal-price {
+        color: #b94b3b;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    .options-card {
+        background: #fff;
+        border: 1px solid #eee9df;
+        border-radius: 17px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .options-title {
+        color: #263e32;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .options-subtitle {
+        color: #999;
+        font-size: .9rem;
+        margin-bottom: 20px;
+    }
+
+    .option-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 15px;
+        border: 1px solid #eee9df;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        transition: .2s;
+        cursor: pointer;
+    }
+
+    .option-item:hover {
+        border-color: #405c45;
+        background: #fafbf8;
+    }
+
+    .option-item:has(.option-checkbox:checked) {
+        border-color: #405c45;
+        background: #f2f6f0;
+    }
+
+    .option-name {
+        color: #292b25;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .option-checkbox {
+        width: 19px;
+        height: 19px;
+        cursor: pointer;
+        accent-color: #405c45;
+    }
+
+    .add-cart-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 11px;
+        background: #263e32;
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .add-cart-btn:hover {
+        background: #b94b3b;
+        transform: translateY(-2px);
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #405c45;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 20px;
+    }
+
+    .back-link:hover {
+        color: #b94b3b;
+    }
+
+    @media (max-width: 767px) {
+        .meal-details-section {
+            padding: 35px 0;
+        }
+
+        .meal-main-image {
+            height: 300px;
+        }
+
+        .meal-info {
+            padding: 10px 0;
+        }
+    }
+
+/* Italian Add to Cart Effect */
+
+.add-cart-btn {
+    position: relative;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.add-cart-btn:hover {
+    background: #405c45;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(38, 62, 50, .2);
+}
+
+.add-cart-btn.added {
+    background: linear-gradient(
+        90deg,
+        #263e32 0%,
+        #405c45 50%,
+        #b94b3b 100%
+    );
+    transform: scale(.97);
+}
+
+.italian-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 22px;
+    min-width: 280px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    border-left: 5px solid #263e32;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(25px);
+    pointer-events: none;
+    transition: .35s ease;
+}
+
+.italian-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #edf3e9;
+    color: #263e32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.toast-title {
+    color: #263e32;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.toast-message {
+    color: #77796e;
+    font-size: .85rem;
+}
+
+@media(max-width: 576px) {
+    .italian-toast {
+        right: 15px;
+        left: 15px;
+        bottom: 20px;
+        min-width: unset;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="meal-details-section">
+    <div class="container">
+
+        <div class="breadcrumb-text">
+            <a href="{% url 'home' %}">Home</a>
+            <span class="mx-2">/</span>
+            <span>{{ meal.name }}</span>
+        </div>
+
+        <div class="row g-5 align-items-start">
+
+            <!-- Meal Image -->
+            <div class="col-lg-6">
+                <div class="meal-image-wrapper">
+                    <img src="{{ meal.image.url }}"
+                         class="meal-main-image"
+                         alt="{{ meal.name }}">
+                </div>
+            </div>
+
+
+            <!-- Meal Information -->
+            <div class="col-lg-6">
+                <div class="meal-info">
+
+                    <span class="meal-category">
+                        <i class="bi bi-bookmark-fill me-1"></i>
+                        {{ meal.category.name }}
+                    </span>
+
+                    <h1 class="meal-name">
+                        {{ meal.name }}
+                    </h1>
+
+                    <p class="meal-description">
+                        {{ meal.description }}
+                    </p>
+
+
+                    <!-- Price -->
+                    <div class="price-box">
+                        <span class="price-label">
+                            <i class="bi bi-tag me-1"></i>
+                            Price
+                        </span>
+
+                        <span class="meal-price">
+                            {{ meal.price }}
+                        </span>
+                    </div>
+
+
+                    <!-- Options -->
+                    <div class="options-card">
+
+                        <h4 class="options-title">
+                            <i class="bi bi-sliders me-2"></i>
+                            Customize Your Meal
+                        </h4>
+
+                        <p class="options-subtitle">
+                            Select or remove the ingredients you prefer.
+                        </p>
+
+                        <form id="meal-form">
+
+                            {% for option in meal.option.all %}
+
+                                <label class="option-item"
+                                       for="option{{ option.id }}">
+
+                                    <span class="option-name">
+                                        {{ option.name }}
+                                    </span>
+
+                                    <input
+                                        class="option-checkbox"
+                                        type="checkbox"
+                                        name="options"
+                                        value="{{ option.id }}"
+                                        id="option{{ option.id }}"
+                                        {% if option.is_default %}checked{% endif %}
+                                    >
+
+                                </label>
+
+                            {% empty %}
+
+                                <p class="text-muted mb-0">
+                                    No extra options available.
+                                </p>
+
+                            {% endfor %}
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- Add To Cart -->
+                    <button type="button"
+                            class="add-cart-btn"
+                            id="add-to-cart"
+                            data-id="{{ meal.id }}"
+                            data-name="{{ meal.name }}"
+                            data-price="{{ meal.price }}"
+                    >
+
+                        <i class="bi bi-bag-plus me-2"></i>
+                        Add to Cart
+
+                    </button>
+
+                    <a href="{% url 'home' %}" class="back-link">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<div class="italian-toast" id="cart-toast">
+
+    <div class="toast-icon">
+        <i class="bi bi-check-lg"></i>
+    </div>
+
+    <div>
+        <div class="toast-title">Buon Appetito!</div>
+        <div class="toast-message">
+            Your meal has been added to the cart.
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

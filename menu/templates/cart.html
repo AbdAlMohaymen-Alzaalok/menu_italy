@@ -1,0 +1,371 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart | Bella Italia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-section {
+        background: #faf6ed;
+        min-height: 75vh;
+        padding: 60px 0;
+    }
+
+    .cart-title {
+        color: #263e32;
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .cart-subtitle {
+        color: #77796e;
+    }
+
+    .cart-card {
+        background: white;
+        border: 1px solid #eee9df;
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 0;
+        border-bottom: 1px solid #eee9df;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .item-name {
+        color: #263e32;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .item-options {
+        color: #888;
+        font-size: .88rem;
+        margin-top: 5px;
+    }
+
+    .item-price {
+        color: #b94b3b;
+        font-weight: 700;
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #ddd;
+        background: white;
+        color: #263e32;
+        border-radius: 7px;
+    }
+
+    .quantity-btn:hover {
+        background: #263e32;
+        color: white;
+    }
+
+    .remove-btn {
+        border: none;
+        background: none;
+        color: #b94b3b;
+        font-size: .9rem;
+    }
+
+    .summary-card {
+        background: white;
+        border: 1px solid #eee9df;
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    .summary-title {
+        color: #263e32;
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.4rem;
+    }
+
+    .total-price {
+        color: #b94b3b;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        background: #263e32;
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-top: 20px;
+    }
+
+    .checkout-btn:hover {
+        background: #b94b3b;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+        color: #77796e;
+    }
+
+    .empty-cart i {
+        font-size: 4rem;
+        color: #405c45;
+    }
+
+    @media(max-width: 576px) {
+        .cart-item {
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="cart-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <p class="text-uppercase" style="color:#b94b3b;letter-spacing:3px;">
+                Bella Italia
+            </p>
+            <h1 class="cart-title">Your Shopping Cart</h1>
+            <p class="cart-subtitle">
+                Review your delicious choices before ordering.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+
+                <div class="cart-card">
+
+                    <div id="cart-items"></div>
+
+                    <div id="empty-cart" class="empty-cart" style="display:none;">
+                        <i class="bi bi-bag-x"></i>
+                        <h4 class="mt-3">Your Cart Is Empty</h4>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+
+                <div class="summary-card">
+
+                    <h4 class="summary-title mb-4">
+                        Order Summary
+                    </h4>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Items</span>
+                        <span id="total-items">0</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>Total</strong>
+                        <span class="total-price" id="total-price">0.00</span>
+                    </div>
+
+                    <button class="checkout-btn" id="checkout-btn">
+                        <i class="bi bi-whatsapp me-2"></i>
+                        Proceed to WhatsApp
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    const cartItemsContainer = document.getElementById('cart-items');
+    const emptyCart = document.getElementById('empty-cart');
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem('cart') || '[]');
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function renderCart() {
+
+        const cart = getCart();
+
+        cartItemsContainer.innerHTML = '';
+
+        if (cart.length === 0) {
+            emptyCart.style.display = 'block';
+        } else {
+            emptyCart.style.display = 'none';
+        }
+
+        let total = 0;
+        let count = 0;
+
+        cart.forEach((item, index) => {
+
+            const subtotal = item.price * item.quantity;
+
+            total += subtotal;
+            count += item.quantity;
+
+            const options = item.options.map(option => option.name).join(', ');
+
+            cartItemsContainer.innerHTML += `
+                <div class="cart-item">
+
+                    <div class="flex-grow-1">
+
+                        <div class="item-name">${item.name}</div>
+
+                        <div class="item-options">
+                            ${options || 'No extra options'}
+                        </div>
+
+                        <div class="quantity-control">
+
+                            <button class="quantity-btn"
+                                    onclick="changeQuantity(${index}, -1)">
+                                -
+                            </button>
+
+                            <span>${item.quantity}</span>
+
+                            <button class="quantity-btn"
+                                    onclick="changeQuantity(${index}, 1)">
+                                +
+                            </button>
+
+                            <button class="remove-btn ms-2"
+                                    onclick="removeItem(${index})">
+                                <i class="bi bi-trash"></i>
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="item-price">
+                        ${subtotal.toFixed(2)}
+                    </div>
+
+                </div>
+            `;
+        });
+
+        document.getElementById('total-items').textContent = count;
+
+        document.getElementById('total-price').textContent =
+            total.toFixed(2);
+    }
+    document.getElementById('checkout-btn').addEventListener('click', function () {
+
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    const phone = '218923693654'; // ضع رقم واتساب المطعم هنا
+
+    let message = 'Hello Bella Italia! I would like to place an order:\n\n';
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        message += `${index + 1}. ${item.name}\n`;
+        message += `Quantity: ${item.quantity}\n`;
+
+        if (item.options.length > 0) {
+            message += `Options: ${item.options.map(option => option.name).join(', ')}\n`;
+        }
+
+        message += `Price: ${subtotal.toFixed(2)}\n\n`;
+
+    });
+
+    message += `Total: ${total.toFixed(2)}\n\n`;
+    message += 'Thank you!';
+
+    const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, '_blank');
+
+});
+
+
+    function changeQuantity(index, amount) {
+
+        let cart = getCart();
+
+        cart[index].quantity += amount;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+
+        saveCart(cart);
+        renderCart();
+    }
+
+
+    function removeItem(index) {
+
+        let cart = getCart();
+
+        cart.splice(index, 1);
+
+        saveCart(cart);
+        renderCart();
+    }
+
+
+    renderCart();
+</script>
+{% endblock %}
